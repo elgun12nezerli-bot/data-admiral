@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Təşəkkür{% endblock %}
+{% block content %}
+<div class="card">
+  {% if again %}
+    <h1>Sən artıq cavab vermisən</h1>
+    <p class="lead">Hər nəfər bir dəfə cavablayır ki, nəticələr dürüst olsun.</p>
+  {% else %}
+    <h1>Təşəkkür edirik!</h1>
+    <p class="lead">Cavabın qəbul olundu.</p>
+  {% endif %}
+  <p class="big">{{ total }}</p>
+  <p class="note" style="margin-top:0">nəfər indiyə qədər cavab verib.</p>
+  <div class="actions">
+    <a class="btn alt" href="{{ url_for('results') }}">Nəticələrə bax</a>
+  </div>
+</div>
+{% endblock %}

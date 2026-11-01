@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Nəticələr{% endblock %}
+{% block content %}
+<h1>Məktəblilər boş vaxtlarını necə keçirir?</h1>
+<p class="lead">Canlı nəticə. Tam dashboard Power BI-dadır.</p>
+
+<div class="kpis">
+  <div class="kpi"><b>{{ kpi.total }}</b><span>Cavab sayı</span></div>
+  <div class="kpi"><b>{{ kpi.avg_hours }}</b><span>Orta saat</span></div>
+  <div class="kpi"><b>{{ kpi.avg_sat }}</b><span>Orta məmnunluq</span></div>
+  <div class="kpi"><b>{{ kpi.kinds }}</b><span>Hobbi çeşidi</span></div>
+</div>
+
+<div class="card">
+  {% if kpi.total == 0 %}
+    <p>Hələ cavab yoxdur. İlk cavab verən sən ol.</p>
+    <a class="btn" href="{{ url_for('index') }}">Sorğuya keç</a>
+  {% else %}
+  <h2 style="margin-top:0">Top 5 hobbi</h2>
+  <ul class="bars">
+    {% for r in top %}<li><span>{{ r.name }}</span><em style="width:{{ (r.n / top[0].n * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
+  </ul>
+
+  <h2>Kiminlə?</h2>
+  <ul class="bars g">
+    {% for r in comp %}<li><span>{{ r.name }}</span><em style="width:{{ (r.n / comp[0].n * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
+  </ul>
+
+  <h2>Cavablar günlər üzrə</h2>
+  <ul class="bars">
+    {% set mx = (daily|map(attribute='n')|max) %}
+    {% for r in daily %}<li><span>{{ r.d.strftime('%d.%m.%Y') }}</span><em style="width:{{ (r.n / mx * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}
