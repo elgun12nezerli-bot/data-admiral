@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boş vaxt sorğusu</title>
+<style>
+  :root { --bg:#f4f5fb; --card:#fff; --ink:#1d1b3a; --muted:#5d5b78; --line:#d9d9ea;
+          --accent:#4a43c9; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { font-size:clamp(1.6rem,5vw,2.2rem); margin:0 0 6px; }
+  .lead { color:var(--muted); margin:0 0 22px; }
+  form { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px 20px; }
+  label, legend { display:block; font-weight:600; margin-bottom:6px; padding:0; }
+  input, select { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line);
+                  border-radius:8px; background:#fff; color:var(--ink); }
+  input:focus-visible, select:focus-visible, .scale input:focus-visible + span
+    { outline:3px solid var(--accent); outline-offset:2px; }
+  fieldset { border:0; margin:18px 0 0; padding:0; }
+  .scale { display:flex; gap:8px; flex-wrap:wrap; }
+  .scale label { margin:0; font-weight:500; }
+  .scale input { position:absolute; opacity:0; width:1px; height:1px; }
+  .scale span { display:block; min-width:48px; text-align:center; padding:10px 14px;
+                border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .scale input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hint { color:var(--muted); font-size:.85rem; margin:4px 0 0; }
+  .err { color:var(--bad); font-size:.9rem; margin:4px 0 0; }
+  button { margin-top:22px; font:inherit; font-weight:600; padding:12px 28px; border:0;
+           border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  .note { color:var(--muted); font-size:.85rem; margin-top:16px; }
+</style>
+</head>
+<body>
+<main>
+{% if page == "thanks" %}
+  <h1>Təşəkkür edirik!</h1>
+  <p class="lead">Cavabın qeydə alındı. Sorğu anonimdir, adın və ya nömrən saxlanmır.</p>
+{% elif page == "error" %}
+  <h1>Bir az sonra yenidən cəhd et</h1>
+  <p class="lead">Cavabını indi qeyd edə bilmədik. Səhifəni yenilə və təkrar göndər.</p>
+{% else %}
+  <h1>Boş vaxt sorğusu</h1>
+  <p class="lead">Boş vaxtını necə keçirdiyini öyrənirik. 7 sual var, təxminən 1 dəqiqə çəkir.</p>
+  <form method="post" novalidate>
+    <div class="grid">
+      <div>
+        <label for="age">Yaşınız neçədir?</label>
+        <input id="age" name="age" type="number" min="6" max="18" inputmode="numeric" value="{{ v.get('age','') }}" required>
+        {% if errors.age %}<p class="err">{{ errors.age }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="grade">Neçənci sinifdə oxuyursunuz?</label>
+        <select id="grade" name="grade" required>
+          <option value="">Seç</option>
+          {% for g in range(1,12) %}<option value="{{ g }}" {{ 'selected' if v.get('grade')==g|string }}>{{ g }}</option>{% endfor %}
+        </select>
+        {% if errors.grade %}<p class="err">{{ errors.grade }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="free_day">Həftənin hansı günü daha çox boş vaxtınız olur?</label>
+        <select id="free_day" name="free_day" required>
+          <option value="">Seç</option>
+          {% for d in days %}<option {{ 'selected' if v.get('free_day')==d }}>{{ d }}</option>{% endfor %}
+        </select>
+        {% if errors.free_day %}<p class="err">{{ errors.free_day }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="activity_id">Ən sevdiyiniz hobbiniz?</label>
+        <select id="activity_id" name="activity_id" required>
+          <option value="">Seç</option>
+          {% for id, name in activities %}<option value="{{ id }}" {{ 'selected' if v.get('activity_id')==id|string }}>{{ name }}</option>{% endfor %}
+        </select>
+        {% if errors.activity_id %}<p class="err">{{ errors.activity_id }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="companion_id">Bu hobbinizi kiminlə daha çox sevirsiniz?</label>
+        <select id="companion_id" name="companion_id" required>
+          <option value="">Seç</option>
+          {% for id, name in companions %}<option value="{{ id }}" {{ 'selected' if v.get('companion_id')==id|string }}>{{ name }}</option>{% endfor %}
+        </select>
+        {% if errors.companion_id %}<p class="err">{{ errors.companion_id }}</p>{% endif %}
+      </div>
+      <div>
+        <label for="hours_per_day">Gündə bu hobbiyə neçə saat ayırırsınız?</label>
+        <input id="hours_per_day" name="hours_per_day" type="number" min="0" max="12" step="0.5" inputmode="decimal" value="{{ v.get('hours_per_day','') }}" required>
+        <p class="hint">0 ilə 12 arasında, məsələn 1.5</p>
+        {% if errors.hours_per_day %}<p class="err">{{ errors.hours_per_day }}</p>{% endif %}
+      </div>
+    </div>
+    <fieldset>
+      <legend>Hobbinizdən nə qədər məmnunsunuz?</legend>
+      <div class="scale">
+        {% for n in range(1,6) %}<label><input type="radio" name="satisfaction" value="{{ n }}" {{ 'checked' if v.get('satisfaction')==n|string }} required><span>{{ n }}</span></label>{% endfor %}
+      </div>
+      <p class="hint">1 = heç məmnun deyiləm, 5 = çox məmnunam</p>
+      {% if errors.satisfaction %}<p class="err">{{ errors.satisfaction }}</p>{% endif %}
+    </fieldset>
+    <button type="submit">Cavabı göndər</button>
+    <p class="note">Cavablar anonimdir: ad, soyad və telefon nömrəsi soruşulmur.</p>
+  </form>
+{% endif %}
+</main>
+</body>
+</html>

@@ -1,62 +1,441 @@
-:root{
-  --ink:#1c2250; --muted:#5b6188; --paper:#f2f5ff; --card:#fff;
-  --blue:#2f3fa3; --blue-d:#222f84; --green:#5fd100; --yellow:#ffc928;
-  --line:#d8ddf3; --bad:#b3261e; --bad-bg:#fdecea;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --ink: #0f172a;
+  --muted: #475569;
+  --violet: #7c3aed;
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --pink: #ec4899;
+  --amber: #f59e0b;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  line-height:1.5}
-.wrap{max-width:760px;margin:0 auto;padding:28px 18px 56px}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-weight:800;color:var(--blue)}
-.top i{width:14px;height:14px;border-radius:50%;background:var(--green);display:inline-block;
-  box-shadow:18px 0 0 var(--yellow)}
-.top span{margin-left:22px}
-h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
-.lead{color:var(--muted);margin:0 0 22px;max-width:52ch}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
-.full{grid-column:1/-1}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-label,legend{display:block;font-weight:700;font-size:.95rem;margin-bottom:6px;padding:0}
-.hint{font-weight:500;color:var(--muted);font-size:.85rem}
-input,select{width:100%;font:inherit;color:var(--ink);background:#fff;
-  border:1.5px solid var(--line);border-radius:10px;padding:12px 12px;min-height:46px}
-input:focus,select:focus{outline:3px solid #9aa6ff;outline-offset:1px;border-color:var(--blue)}
-.rate input:focus-visible+span{outline:3px solid #9aa6ff;outline-offset:1px}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.rate label{margin:0;position:relative}
-.rate input{position:absolute;opacity:0;inset:0;min-height:0;cursor:pointer}
-.rate span{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;min-height:58px;
-  font-weight:800;font-size:1.1rem;background:#fff;cursor:pointer}
-.rate small{font-weight:500;font-size:.7rem;color:var(--muted)}
-.rate input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
-.rate input:checked+span small{color:#d9ddff}
-.btn{display:inline-block;border:0;border-radius:10px;background:var(--blue);color:#fff;
-  font:inherit;font-weight:800;padding:14px 26px;min-height:48px;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--blue-d)}
-.btn[disabled]{opacity:.6;cursor:wait}
-.btn.alt{background:var(--yellow);color:var(--ink)}
-.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
-.note{color:var(--muted);font-size:.88rem;margin:16px 0 0}
-.errors{background:var(--bad-bg);border:1px solid #f0b8b3;color:var(--bad);
-  border-radius:10px;padding:12px 16px;margin-bottom:18px}
-.errors ul{margin:6px 0 0;padding-left:20px}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-.progress{height:6px;background:var(--line);border-radius:6px;margin:0 0 18px;overflow:hidden}
-.progress b{display:block;height:100%;width:0;background:var(--green);transition:width .25s}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
-@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
-.kpi b{display:block;font-size:1.9rem;line-height:1.1}
-.kpi span{font-size:.8rem;color:var(--muted)}
-.bars{list-style:none;margin:0;padding:0}
-.bars li{display:grid;grid-template-columns:130px 1fr 34px;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
-.bars em{display:block;height:16px;border-radius:5px;background:var(--blue)}
-.bars.g em{background:var(--green)}
-@media(max-width:600px){.bars li{grid-template-columns:100px 1fr 28px}}
-h2{font-size:1.1rem;margin:22px 0 4px}
-.big{font-size:3rem;margin:0;font-weight:800}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-color: #f0f4ff;
+  background-image:
+    radial-gradient(at 10% 15%, rgba(139, 92, 246, 0.35) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(6, 182, 212, 0.35) 0px, transparent 50%),
+    radial-gradient(at 85% 85%, rgba(236, 72, 153, 0.3) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(16, 185, 129, 0.3) 0px, transparent 50%),
+    radial-gradient(rgba(124, 58, 237, 0.08) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+  background-attachment: fixed;
+}
+
+/* Ultra Lüks Şüşə Konteyner */
+.wrap, .container, .card {
+  width: 100%;
+  max-width: 860px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 2px solid rgba(255, 255, 255, 1);
+  border-radius: 40px;
+  padding: 48px 44px;
+  box-shadow:
+    0 35px 70px -15px rgba(124, 58, 237, 0.18),
+    0 15px 35px -10px rgba(6, 182, 212, 0.12),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Yuxarıdakı hərəkətli neon göy qurşağı tacı */
+.wrap::before, .container::before, .card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b, #8b5cf6, #ec4899);
+}
+
+/* Data Admiral Loqo Dizaynı */
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.logo-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  color: #ffffff;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);
+}
+
+h1 {
+  font-size: clamp(2.1rem, 4vw, 2.9rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #0284c7 0%, #7c3aed 50%, #db2777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+
+h2, h3, legend {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f766e;
+  margin: 28px 0 14px;
+}
+
+p {
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 18px;
+  line-height: 1.65;
+}
+
+/* Sual / Məlumat blokları */
+fieldset, .field, .box, .question {
+  border: 2px solid #e0f2fe;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-radius: 28px;
+  padding: 26px 28px;
+  margin-top: 24px;
+  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.05);
+}
+
+label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #6d28d9;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+input:not([type="radio"]):not([type="checkbox"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.16);
+}
+
+/* RADIO SEÇİMLƏRİ (1 ZƏİF - 5 ƏLA) */
+.opts, .options, .radio-group {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .opts, .options, .radio-group {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+}
+
+.radio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 12px;
+  border-radius: 22px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.radio-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
+
+/* Rəngarəng 5 seçim kartı */
+.rc-1 { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
+.rc-2 { background: #fef3c7; color: #b45309; border-color: #fde68a; }
+.rc-3 { background: #cffafe; color: #0e7490; border-color: #a5f3fc; }
+.rc-4 { background: #d1fae5; color: #047857; border-color: #a7f3d0; }
+.rc-5 { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
+
+.radio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(124, 58, 237, 0.16);
+}
+
+/* STATİSTİKA KARTLARI (KPI Grid) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 18px;
+  margin: 32px 0;
+}
+
+.stat-card {
+  border-radius: 26px;
+  padding: 24px 18px;
+  text-align: center;
+  border: 2px solid transparent;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+  transition: all 0.35s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(124, 58, 237, 0.15);
+}
+
+.stat-card:nth-child(1) { background: #ffe4e6; border-color: #fecdd3; color: #be123c; }
+.stat-card:nth-child(2) { background: #fef3c7; border-color: #fde68a; color: #b45309; }
+.stat-card:nth-child(3) { background: #cffafe; border-color: #a5f3fc; color: #0e7490; }
+.stat-card:nth-child(4) { background: #ede9fe; border-color: #ddd6fe; color: #6d28d9; }
+
+.stat-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Göndər Düyməsi */
+button, .btn {
+  width: 100%;
+  margin-top: 36px;
+  padding: 20px 30px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-family: inherit;
+  color: #ffffff;
+  background: linear-gradient(135deg, #06b6d4 0%, #10b981 40%, #7c3aed 100%);
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 16px 35px -4px rgba(124, 58, 237, 0.45);
+  transition: all 0.4s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 42px -4px rgba(6, 182, 212, 0.55);
+}
+
+a {
+  color: var(--violet);
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 14px;
+}
+
+a:hover {
+  color: var(--pink);
+}
+
+/* Nəticələr Cədvəli */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 28px;
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid #e0f2fe;
+  box-shadow: 0 12px 35px rgba(14, 165, 233, 0.08);
+}
+
+th {
+  background: linear-gradient(90deg, #cffafe, #d1fae5, #ede9fe);
+  color: #1e1b4b;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  padding: 18px 16px;
+  text-align: left;
+}
+
+td {
+  padding: 16px;
+  border-top: 1px solid #f1f5f9;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+tr:hover td {
+  background: #f8fafc;
+}
+
+/* Hobbi siyahısı və irəliləmə çubuğu (Progress bar) */
+.hobby-container {
+  margin-top: 15px;
+}
+
+.hobby-row {
+  margin-bottom: 18px;
+}
+
+.hobby-info {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.hobby-count {
+  color: var(--violet);
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #10b981, #7c3aed);
+  border-radius: 999px;
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
+}
+
+/* Radio düymələrini səliqəli 5 sütunlu grid şəklində yan-yana düzürük */
+.opts, .options, .radio-group {
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 12px !important;
+  margin-top: 16px !important;
+}
+
+@media (max-width: 768px) {
+  .opts, .options, .radio-group {
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)) !important;
+  }
+}
+
+/* Radio seçimlərini hərəsi ayrı canlı və qəşəng rəngdə olan kvadrat kartlara çeviririk */
+label:has(input[type="radio"]), 
+.radio-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 18px 12px !important;
+  border-radius: 22px !important;
+  cursor: pointer !important;
+  font-weight: 800 !important;
+  font-size: 0.95rem !important;
+  border: 2px solid transparent !important;
+  text-align: center !important;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* 5 seçimin hərəsinə ayrı füsunkar canlı lüks ton */
+label:has(input[type="radio"]):nth-of-type(1), .rc-1 {
+  background: #ffe4e6 !important;
+  color: #be123c !important;
+  border-color: #fecdd3 !important;
+}
+label:has(input[type="radio"]):nth-of-type(2), .rc-2 {
+  background: #fef3c7 !important;
+  color: #b45309 !important;
+  border-color: #fde68a !important;
+}
+label:has(input[type="radio"]):nth-of-type(3), .rc-3 {
+  background: #cffafe !important;
+  color: #0e7490 !important;
+  border-color: #a5f3fc !important;
+}
+label:has(input[type="radio"]):nth-of-type(4), .rc-4 {
+  background: #d1fae5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+label:has(input[type="radio"]):nth-of-type(5), .rc-5 {
+  background: #ede9fe !important;
+  color: #6d28d9 !important;
+  border-color: #ddd6fe !important;
+}
+
+label:has(input[type="radio"]):hover {
+  transform: translateY(-5px) scale(1.04) !important;
+  box-shadow: 0 14px 28px rgba(124, 58, 237, 0.18) !important;
+}
+
+input[type="radio"] {
+  width: 20px !important;
+  height: 20px !important;
+  accent-color: #7c3aed !important;
+  cursor: pointer !important;
+  margin: 0 !important;
+}

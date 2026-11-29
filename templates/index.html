@@ -1,91 +1,83 @@
 {% extends "base.html" %}
+{% block title %}Boş vaxt sorğusu{% endblock %}
 {% block content %}
-<h1>Boş vaxt sorğusu</h1>
-<p class="lead">Məktəbdən sonra boş vaxtını necə keçirdiyini öyrənirik. 1 dəqiqə çəkir, ad və telefon soruşulmur.</p>
+
+<div class="brand-header">
+    <div class="logo-icon">📊</div>
+    <h1>Data Admiral</h1>
+</div>
+<p class="subtitle">Məktəbdən sonra boş vaxtını necə keçirdiyini öyrənirik. 1 dəqiqə çəkir.</p>
 
 {% if errors %}
-<div class="errors" role="alert"><strong>Bunları düzəlt:</strong>
-  <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+<div class="errors" role="alert">
+    <strong>Bunları düzəlt:</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
 </div>
 {% endif %}
 
-<div class="progress" aria-hidden="true"><b id="bar"></b></div>
+<form class="card" method="post" action="{{ url_for('index') }}" id="form">
+    <div class="field">
+        <label for="age">Yaşın neçədir?</label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="6" max="18" required>
+    </div>
 
-<form class="card" method="post" id="form" novalidate>
-  <div class="hp" aria-hidden="true">
-    <label>Bu sahəni boş burax <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-  </div>
-  <div class="grid">
-    <div>
-      <label for="age">Yaşın neçədir?</label>
-      <input id="age" name="age" type="number" inputmode="numeric" min="6" max="18" required value="{{ values.get('age','') }}">
+    <div class="field">
+        <label for="grade">Neçənci sinifdə oxuyursan?</label>
+        <select id="grade" name="grade" required>
+            <option value="" disabled selected>Seç</option>
+            <option value="5">5-ci sinif</option>
+            <option value="6">6-cı sinif</option>
+            <option value="7">7-ci sinif</option>
+            <option value="8">8-ci sinif</option>
+            <option value="9">9-cu sinif</option>
+            <option value="10">10-cu sinif</option>
+            <option value="11">11-ci sinif</option>
+        </select>
     </div>
-    <div>
-      <label for="grade">Neçənci sinifdə oxuyursan?</label>
-      <select id="grade" name="grade" required>
-        <option value="">Seç</option>
-        {% for g in range(1,12) %}<option value="{{ g }}" {{ 'selected' if values.get('grade')|string == g|string }}>{{ g }}-ci sinif</option>{% endfor %}
-      </select>
+
+    <div class="field">
+        <label for="hobby">Əsas hobbın nədir?</label>
+        <select id="hobby" name="hobby" required>
+            <option value="" disabled selected>Seç</option>
+            <option value="İdman">İdman</option>
+            <option value="Kitab oxumaq">Kitab oxumaq</option>
+            <option value="Kompüter oyunları">Kompüter oyunları</option>
+            <option value="Musiqi / İncəsənət">Musiqi / İncəsənət</option>
+            <option value="Gəzmək / Dostlarla vaxt">Gəzmək / Dostlarla vaxt</option>
+        </select>
     </div>
-    <div>
-      <label for="free_day">Həftənin hansı günü ən çox boş vaxtın olur?</label>
-      <select id="free_day" name="free_day" required>
-        <option value="">Seç</option>
-        {% for d in days %}<option value="{{ d }}" {{ 'selected' if values.get('free_day') == d }}>{{ d }}</option>{% endfor %}
-      </select>
+
+    <div class="field">
+        <label for="companion">Bu hobbini kiminlə daha çox edirsən?</label>
+        <select id="companion" name="companion" required>
+            <option value="" disabled selected>Seç</option>
+            <option value="Tək">Tək</option>
+            <option value="Dostlarla">Dostlarla</option>
+            <option value="Ailə ilə">Ailə ilə</option>
+        </select>
     </div>
-    <div>
-      <label for="activity_id">Ən sevdiyin hobbi hansıdır?</label>
-      <select id="activity_id" name="activity_id" required>
-        <option value="">Seç</option>
-        {% for a in activities %}<option value="{{ a.id }}" {{ 'selected' if values.get('activity_id')|string == a.id|string }}>{{ a.name }}</option>{% endfor %}
-      </select>
+
+    <div class="field">
+        <label for="hours">Gündə bu hobbiyə neçə saat ayırırsan? (0–12)</label>
+        <input id="hours" name="hours" type="number" step="0.5" min="0" max="12" required>
     </div>
-    <div>
-      <label for="companion_id">Bu hobbini kiminlə daha çox edirsən?</label>
-      <select id="companion_id" name="companion_id" required>
-        <option value="">Seç</option>
-        {% for c in companions %}<option value="{{ c.id }}" {{ 'selected' if values.get('companion_id')|string == c.id|string }}>{{ c.name }}</option>{% endfor %}
-      </select>
+
+    <div class="field">
+        <label>Hobbindən nə qədər məmnunusan?</label>
+        <div class="opts">
+            <label class="rc-1"><input type="radio" name="satisfaction" value="1" required> 1 Zəif</label>
+            <label class="rc-2"><input type="radio" name="satisfaction" value="2"> 2 Az</label>
+            <label class="rc-3"><input type="radio" name="satisfaction" value="3"> 3 Orta</label>
+            <label class="rc-4"><input type="radio" name="satisfaction" value="4"> 4 Yaxşı</label>
+            <label class="rc-5"><input type="radio" name="satisfaction" value="5"> 5 Əla</label>
+        </div>
     </div>
-    <div>
-      <label for="hours_per_day">Gündə bu hobbiyə neçə saat ayırırsan? <span class="hint">(0–12)</span></label>
-      <input id="hours_per_day" name="hours_per_day" type="number" inputmode="decimal" min="0" max="12" step="0.5" required value="{{ values.get('hours_per_day','') }}">
-    </div>
-    <fieldset class="full">
-      <legend>Hobbindən nə qədər məmnunsan?</legend>
-      <div class="rate">
-        {% set labels = {1:'zəif',2:'az',3:'orta',4:'yaxşı',5:'əla'} %}
-        {% for n in range(1,6) %}
-        <label><input type="radio" name="satisfaction" value="{{ n }}" required {{ 'checked' if values.get('satisfaction')|string == n|string }}>
-          <span>{{ n }}<small>{{ labels[n] }}</small></span></label>
-        {% endfor %}
-      </div>
-    </fieldset>
-  </div>
-  <div class="actions">
-    <button class="btn" id="send" type="submit">Göndər</button>
-  </div>
-  <p class="note">Cavablar anonimdir: ad, soyad və telefon nömrəsi soruşulmur.</p>
+
+    <button type="submit" class="btn">Göndər və Nəticələrə Bax</button>
 </form>
 
-<script>
-  const form = document.getElementById('form');
-  const bar = document.getElementById('bar');
-  const total = 7;
-  function progress(){
-    let done = 0;
-    ['age','grade','free_day','activity_id','companion_id','hours_per_day']
-      .forEach(n => { if (form.elements[n].value.trim() !== '') done++; });
-    if (form.querySelector('input[name=satisfaction]:checked')) done++;
-    bar.style.width = (done/total*100) + '%';
-  }
-  form.addEventListener('input', progress);
-  form.addEventListener('change', progress);
-  progress();
-  form.addEventListener('submit', () => {          // iki dəfə klikə qarşı
-    const b = document.getElementById('send');
-    b.disabled = true; b.textContent = 'Göndərilir...';
-  });
-</script>
+<p style="margin-top: 16px; text-align: center;">
+    <a href="{{ url_for('results') }}">Birbaşa nəticələrə keç →</a>
+</p>
+
 {% endblock %}

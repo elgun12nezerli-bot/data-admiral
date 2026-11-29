@@ -1,253 +1,142 @@
-"""
-Data Admiral – Boş vaxt sorğusu
-Flask + PostgreSQL (Neon) | Render-də gunicorn ilə işləyir.
-"""
-import csv
-import io
 import os
-from contextlib import contextmanager
-from decimal import Decimal, InvalidOperation
-
-import psycopg2
 from dotenv import load_dotenv
-from flask import (Flask, Response, abort, jsonify, make_response, redirect,
-                   render_template, request, url_for)
-from psycopg2.extras import RealDictCursor
+from flask import Flask, render_template, request, redirect, url_for
+import psycopg2
 
-load_dotenv()  
+load_dotenv()
 
 app = Flask(__name__)
 
-DATABASE_URL = os.environ.get("DATABASE_URL") 
-ADMIN_KEY = os.environ.get("ADMIN_KEY")
-COOKIE_NAME = "bv_done"                      
-COOKIE_MAX_AGE = 60 * 60 * 24 * 365
-
-DAYS = ["Bazar ertəsi", "Çərşənbə axşamı", "Çərşənbə", "Cümə axşamı",
-        "Cümə", "Şənbə", "Bazar"]
-
-
-@contextmanager
-def get_conn():
-    if not DATABASE_URL:
-        raise RuntimeError("DATABASE_URL təyin edilməyib (.env və ya Render env).")
-    conn = psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor,
-                            connect_timeout=15)
-    try:
-        yield conn
-        conn.commit()
-    except Exception:
-        conn.rollback()
-        raise
-    finally:
-        conn.close()
-
-
-def load_choices(cur):
-    """Formadakı select siyahıları bazadan gəlir (siyahı dəyişsə kod dəyişmir)."""
-    cur.execute("SELECT id, name, category FROM activities ORDER BY category, name")
-    activities = cur.fetchall()
-    cur.execute("SELECT id, name FROM companions ORDER BY id")
-    companions = cur.fetchall()
-    return activities, companions
-
-def validate(form, activity_ids, companion_ids):
-    errors, clean = [], {}
-
-    def to_int(key, label):
-        try:
-            return int(form.get(key, "").strip())
-        except ValueError:
-            errors.append(f"{label} düzgün daxil edilməyib.")
-            return None
-
-    age = to_int("age", "Yaş")
-    if age is not None:
-        if 6 <= age <= 18:
-            clean["age"] = age
-        else:
-            errors.append("Yaş 6 ilə 18 arasında olmalıdır.")
-
-    grade = to_int("grade", "Sinif")
-    if grade is not None:
-        if 1 <= grade <= 11:
-            clean["grade"] = grade
-        else:
-            errors.append("Sinif 1 ilə 11 arasında olmalıdır.")
-
-    if "age" in clean and "grade" in clean:
-        gap = clean["age"] - clean["grade"]
-        if not 3 <= gap <= 10:
-            errors.append("Yaş və sinif bir-birinə uyğun görünmür, yoxla.")
-
-    day = form.get("free_day", "")
-    if day in DAYS:
-        clean["free_day"] = day
-    else:
-        errors.append("Boş günü siyahıdan seç.")
-
-    activity_id = to_int("activity_id", "Hobbi")
-    if activity_id in activity_ids:
-        clean["activity_id"] = activity_id
-    elif activity_id is not None:
-        errors.append("Hobbini siyahıdan seç.")
-
-    companion_id = to_int("companion_id", "Kiminlə")
-    if companion_id in companion_ids:
-        clean["companion_id"] = companion_id
-    elif companion_id is not None:
-        errors.append("Kiminlə olduğunu siyahıdan seç.")
-
-    raw_hours = form.get("hours_per_day", "").strip().replace(",", ".")
-    try:
-        hours = Decimal(raw_hours).quantize(Decimal("0.1"))
-        if Decimal("0") <= hours <= Decimal("12"):
-            clean["hours_per_day"] = hours
-        else:
-            errors.append("Saat 0 ilə 12 arasında olmalıdır.")
-    except (InvalidOperation, ValueError):
-        errors.append("Saatı rəqəmlə yaz (məsələn 1.5).")
-
-    sat = to_int("satisfaction", "Məmnunluq")
-    if sat is not None:
-        if 1 <= sat <= 5:
-            clean["satisfaction"] = sat
-        else:
-            errors.append("Məmnunluq 1 ilə 5 arasında olmalıdır.")
-
-    return clean, errors
-
+def connect():
+    db_url = os.environ.get("DATABASE_URL")
+    if db_url:
+        return psycopg2.connect(db_url)
+    return psycopg2.connect(
+        dbname=os.environ.get("DB_NAME", "data_admiral"),
+        user=os.environ.get("DB_USER", "postgres"),
+        password=os.environ.get("DB_PASSWORD", "postgres"),
+        host=os.environ.get("DB_HOST", "localhost"),
+        port=os.environ.get("DB_PORT", "5432")
+    )
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    if request.cookies.get(COOKIE_NAME):
-        return redirect(url_for("thanks", again=1))
+    errors = []
+    if request.method == "POST":
+        age = request.form.get("age", "").strip()
+        grade = request.form.get("grade", "").strip()
+        hobby_name = request.form.get("hobby", "").strip()
+        companion_name = request.form.get("companion", "").strip()
+        hours = request.form.get("hours", "").strip()
+        satisfaction = request.form.get("satisfaction", "").strip()
 
-    with get_conn() as conn, conn.cursor() as cur:
-        activities, companions = load_choices(cur)
+        if not age or not grade or not hobby_name or not companion_name or not hours or not satisfaction:
+            errors.append("Zəhmət olmasa bütün xanaları doldurun.")
+            return render_template("index.html", errors=errors)
 
-        if request.method == "GET":
-            return render_template("index.html", activities=activities,
-                                   companions=companions, days=DAYS,
-                                   errors=[], values={})
+        conn = connect()
+        try:
+            with conn.cursor() as cur:
+                # 1. Hobbi ID-sini tapırıq və ya əlavə edirik
+                cur.execute("SELECT id FROM activities WHERE name = %s", (hobby_name,))
+                act_row = cur.fetchone()
+                if act_row:
+                    activity_id = act_row[0]
+                else:
+                    cur.execute("INSERT INTO activities (name, category) VALUES (%s, %s) RETURNING id", (hobby_name, "Hobbi"))
+                    activity_id = cur.fetchone()[0]
 
-        # Bot tələsi: gizli "website" sahəsini yalnız bot doldurur
-        if request.form.get("website"):
-            return redirect(url_for("thanks"))
+                # 2. Kompaniyon ID-sini tapırıq və ya əlavə edirik (Xətanı yaradan əsas hissə budur)
+                cur.execute("SELECT id FROM companions WHERE name = %s", (companion_name,))
+                comp_row = cur.fetchone()
+                if comp_row:
+                    companion_id = comp_row[0]
+                else:
+                    cur.execute("INSERT INTO companions (name) VALUES (%s) RETURNING id", (companion_name,))
+                    companion_id = cur.fetchone()[0]
 
-        clean, errors = validate(
-            request.form,
-            {a["id"] for a in activities},
-            {c["id"] for c in companions},
-        )
-        if errors:
-            return render_template("index.html", activities=activities,
-                                   companions=companions, days=DAYS,
-                                   errors=errors, values=request.form), 400
+                free_day_val = "Bazar"
 
-        # %s – parametrli sorğu: SQL injection qarşısı (təhlükəsiz INSERT)
-        cur.execute(
-            """INSERT INTO responses
-               (age, grade, free_day, activity_id, companion_id,
-                hours_per_day, satisfaction)
-               VALUES (%s, %s, %s, %s, %s, %s, %s)""",
-            (clean["age"], clean["grade"], clean["free_day"],
-             clean["activity_id"], clean["companion_id"],
-             clean["hours_per_day"], clean["satisfaction"]),
-        )
+                # 3. Məlumatı bütün sahələrlə birlikdə bazaya yazırıq
+                cur.execute("""
+                    INSERT INTO responses (grade, age, hours_per_day, satisfaction, activity_id, companion_id, free_day)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+                """, (int(grade), int(age), float(hours), int(satisfaction), activity_id, companion_id, free_day_val))
+                conn.commit()
 
-    resp = make_response(redirect(url_for("thanks")))  # PRG: F5 təkrar yazmasın
-    resp.set_cookie(COOKIE_NAME, "1", max_age=COOKIE_MAX_AGE,
-                    httponly=True, samesite="Lax", secure=request.is_secure)
-    return resp
+            # Uğurla yazıldıqdan sonra birbaşa Nəticələr səhifəsinə keçirik
+            return redirect(url_for("results"))
 
+        except Exception as e:
+            conn.rollback()
+            errors.append(f"Baza xətası: {e}")
+            return render_template("index.html", errors=errors)
+        finally:
+            conn.close()
 
-@app.route("/tesekkur")
-def thanks():
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT COUNT(*) AS n FROM responses")
-        total = cur.fetchone()["n"]
-    return render_template("thanks.html", total=total,
-                           again=bool(request.args.get("again")))
+    return render_template("index.html", errors=errors)
 
-
-@app.route("/neticeler")
+@app.route("/results")
 def results():
-    """Power BI-dan əvvəl SQL (SELECT, JOIN, GROUP BY) ilə mini nəticə."""
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("""SELECT COUNT(*) AS total,
-                              COALESCE(ROUND(AVG(hours_per_day), 1), 0) AS avg_hours,
-                              COALESCE(ROUND(AVG(satisfaction), 1), 0) AS avg_sat,
-                              COUNT(DISTINCT activity_id) AS kinds
-                       FROM responses""")
-        kpi = cur.fetchone()
-
-        cur.execute("""SELECT a.name, COUNT(*) AS n
-                       FROM responses r JOIN activities a ON a.id = r.activity_id
-                       GROUP BY a.name ORDER BY n DESC, a.name LIMIT 5""")
-        top = cur.fetchall()
-
-        cur.execute("""SELECT c.name, COUNT(*) AS n
-                       FROM responses r JOIN companions c ON c.id = r.companion_id
-                       GROUP BY c.name ORDER BY n DESC""")
-        comp = cur.fetchall()
-
-        cur.execute("""SELECT created_at::date AS d, COUNT(*) AS n
-                       FROM responses GROUP BY d ORDER BY d""")
-        daily = cur.fetchall()
-
-    return render_template("results.html", kpi=kpi, top=top, comp=comp, daily=daily)
-
-
-@app.route("/export.csv")
-def export_csv():
-    """Excel / PivotTable üçün CSV. Açar olmadan açılmır: /export.csv?key=..."""
-    if not ADMIN_KEY or request.args.get("key") != ADMIN_KEY:
-        abort(403)
-    with get_conn() as conn, conn.cursor() as cur:
-        cur.execute("SELECT * FROM v_responses ORDER BY id")
-        rows = cur.fetchall()
-
-    buf = io.StringIO()
-    buf.write("\ufeff") 
-    if rows:
-        writer = csv.DictWriter(buf, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
-    return Response(buf.getvalue(), mimetype="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=cavablar.csv"})
-
-
-@app.route("/health")
-def health():
-    """UptimeRobot buranı yoxlayır ki, Render pulsuz server yatmasın."""
+    selected_sinif = request.args.get("sinif", "all")
+    conn = connect()
     try:
-        with get_conn() as conn, conn.cursor() as cur:
-            cur.execute("SELECT 1")
-        return jsonify(status="ok")
-    except Exception:
-        return jsonify(status="db-error"), 503
+        with conn.cursor() as cur:
+            where_clause = ""
+            params = []
+            if selected_sinif != "all":
+                where_clause = "WHERE r.grade = %s"
+                params.append(int(selected_sinif))
 
+            # Ümumi KPI göstəriciləri
+            cur.execute(f"""
+                SELECT 
+                    COUNT(*),
+                    COALESCE(SUM(r.hours_per_day), 0),
+                    COALESCE(ROUND(AVG(r.hours_per_day)::numeric, 2), 0),
+                    COUNT(DISTINCT r.activity_id),
+                    COALESCE(ROUND(AVG(r.satisfaction)::numeric, 2), 0)
+                FROM responses r
+                {where_clause}
+            """, params)
+            kpi_row = cur.fetchone()
 
-@app.errorhandler(403)
-def forbidden(_):
-    return render_template("error.html", title="Giriş yoxdur",
-                           text="Bu səhifə yalnız layihə sahibi üçündür."), 403
+            kpi = {
+                "total": kpi_row[0] if kpi_row else 0,
+                "sum_hours": float(kpi_row[1]) if kpi_row else 0.0,
+                "avg_hours": float(kpi_row[2]) if kpi_row else 0.0,
+                "kinds": kpi_row[3] if kpi_row else 0,
+                "avg_sat": float(kpi_row[4]) if kpi_row else 0.0
+            }
 
+            # Top 5 Hobbi statistikası
+            cur.execute(f"""
+                SELECT 
+                    a.name, 
+                    COUNT(*) as cnt, 
+                    COALESCE(SUM(r.hours_per_day), 0) as total_h,
+                    COALESCE(ROUND(AVG(r.hours_per_day)::numeric, 2), 0) as avg_h
+                FROM responses r
+                JOIN activities a ON a.id = r.activity_id
+                {where_clause}
+                GROUP BY a.name
+                ORDER BY cnt DESC
+                LIMIT 5
+            """, params)
+            top_rows = cur.fetchall()
+            top = [
+                {
+                    "name": row[0],
+                    "n": row[1],
+                    "total_h": float(row[2]),
+                    "avg_h": float(row[3])
+                }
+                for row in top_rows
+            ]
 
-@app.errorhandler(404)
-def not_found(_):
-    return render_template("error.html", title="Belə səhifə yoxdur",
-                           text="Ünvanı yoxla və ya sorğu səhifəsinə qayıt."), 404
-
-
-@app.errorhandler(500)
-def server_error(_):
-    return render_template("error.html", title="Nəsə alınmadı",
-                           text="Bir az sonra yenidən yoxla. Cavabın itməyib."), 500
-
+            return render_template("results.html", kpi=kpi, top=top, selected_sinif=selected_sinif)
+    finally:
+        conn.close()
 
 if __name__ == "__main__":
     app.run(debug=True)
-    
-

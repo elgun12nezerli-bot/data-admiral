@@ -1,36 +1,66 @@
 {% extends "base.html" %}
-{% block title %}Nəticələr{% endblock %}
+{% block title %}Sorğu Nəticələri — Data Admiral{% endblock %}
 {% block content %}
-<h1>Məktəblilər boş vaxtlarını necə keçirir?</h1>
-<p class="lead">Canlı nəticə. Tam dashboard Power BI-dadır.</p>
 
-<div class="kpis">
-  <div class="kpi"><b>{{ kpi.total }}</b><span>Cavab sayı</span></div>
-  <div class="kpi"><b>{{ kpi.avg_hours }}</b><span>Orta saat</span></div>
-  <div class="kpi"><b>{{ kpi.avg_sat }}</b><span>Orta məmnunluq</span></div>
-  <div class="kpi"><b>{{ kpi.kinds }}</b><span>Hobbi çeşidi</span></div>
+<div class="brand-header">
+    <div class="logo-icon">📊</div>
+    <h1>Data Admiral — Nəticələr</h1>
+</div>
+<p class="subtitle">Şagirdlərin boş vaxt statistikası və orta göstəricilər</p>
+
+<form method="get" action="{{ url_for('results') }}" class="card" style="margin-bottom: 20px;">
+    <div class="field">
+        <label for="sinif">Sinif üzrə filtr:</label>
+        <select id="sinif" name="sinif" onchange="this.form.submit()">
+            <option value="all" {% if selected_sinif == 'all' %}selected{% endif %}>Bütün siniflər</option>
+            {% for s in ['5', '6', '7', '8', '9', '10', '11'] %}
+            <option value="{{ s }}" {% if selected_sinif == s %}selected{% endif %}>{{ s }}-ci sinif</option>
+            {% endfor %}
+        </select>
+    </div>
+</form>
+
+<div class="card" style="margin-bottom: 20px;">
+    <h3>Ümumi Göstəricilər</h3>
+    <ul>
+        <li><strong>Ümumi cavab sayı:</strong> {{ kpi.total }} nəfər</li>
+        <li><strong>Cəmi ayrılan vaxt:</strong> {{ kpi.sum_hours }} saat</li>
+        <li><strong>Orta gündəlik saat:</strong> {{ kpi.avg_hours }} saat</li>
+        <li><strong>Hobbi növlərinin sayı:</strong> {{ kpi.kinds }} növ</li>
+        <li><strong>Orta məmnunluq balı:</strong> {{ kpi.avg_sat }} / 5</li>
+    </ul>
 </div>
 
 <div class="card">
-  {% if kpi.total == 0 %}
-    <p>Hələ cavab yoxdur. İlk cavab verən sən ol.</p>
-    <a class="btn" href="{{ url_for('index') }}">Sorğuya keç</a>
-  {% else %}
-  <h2 style="margin-top:0">Top 5 hobbi</h2>
-  <ul class="bars">
-    {% for r in top %}<li><span>{{ r.name }}</span><em style="width:{{ (r.n / top[0].n * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
-  </ul>
-
-  <h2>Kiminlə?</h2>
-  <ul class="bars g">
-    {% for r in comp %}<li><span>{{ r.name }}</span><em style="width:{{ (r.n / comp[0].n * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
-  </ul>
-
-  <h2>Cavablar günlər üzrə</h2>
-  <ul class="bars">
-    {% set mx = (daily|map(attribute='n')|max) %}
-    {% for r in daily %}<li><span>{{ r.d.strftime('%d.%m.%Y') }}</span><em style="width:{{ (r.n / mx * 100)|round|int }}%"></em><b>{{ r.n }}</b></li>{% endfor %}
-  </ul>
-  {% endif %}
+    <h3>Ən Populyar 5 Hobbi</h3>
+    {% if top %}
+    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <thead>
+            <tr style="border-bottom: 1px solid #ccc;">
+                <th style="padding: 8px;">Hobbi</th>
+                <th style="padding: 8px;">Seçilmə sayı</th>
+                <th style="padding: 8px;">Cəmi saat</th>
+                <th style="padding: 8px;">Orta saat</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in top %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 8px;">{{ item.name }}</td>
+                <td style="padding: 8px;">{{ item.n }}</td>
+                <td style="padding: 8px;">{{ item.total_h }} saat</td>
+                <td style="padding: 8px;">{{ item.avg_h }} saat</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Hələ heç bir məlumat daxil edilməyib.</p>
+    {% endif %}
 </div>
+
+<p style="margin-top: 20px; text-align: center;">
+    <a href="{{ url_for('index') }}" class="btn">← Yeni sorğu doldur</a>
+</p>
+
 {% endblock %}

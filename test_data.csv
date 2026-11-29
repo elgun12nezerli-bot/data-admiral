@@ -1,0 +1,49 @@
+﻿id,age,grade,free_day,activity,category,companion,hours_per_day,satisfaction,created_at,created_date
+1,12,6,Bazar ertəsi,Velosiped sürmək,Aktiv,Qonşuluqdakı dostlar,3.2,4,2026-11-12 12:00:00,2026-11-12
+2,16,10,Çərşənbə axşamı,Musiqi,Yaradıcı,Özüm tək,2.2,4,2026-11-16 12:00:00,2026-11-16
+3,14,8,Cümə axşamı,Futbol,Aktiv,Sinif yoldaşım,3.0,3,2026-11-15 12:00:00,2026-11-15
+4,15,9,Bazar ertəsi,Velosiped sürmək,Aktiv,Özüm tək,0.6,5,2026-11-12 12:00:00,2026-11-12
+5,11,5,Çərşənbə axşamı,Musiqi,Yaradıcı,Qonşuluqdakı dostlar,3.0,5,2026-11-15 12:00:00,2026-11-15
+6,12,6,Cümə,Rəsm çəkmək,Yaradıcı,Ailə üzvü,1.7,5,2026-11-13 12:00:00,2026-11-13
+7,12,6,Bazar ertəsi,Rəsm çəkmək,Yaradıcı,Qonşuluqdakı dostlar,3.4,5,2026-11-12 12:00:00,2026-11-12
+8,16,10,Şənbə,Velosiped sürmək,Aktiv,Sinif yoldaşım,0.9,4,2026-11-11 12:00:00,2026-11-11
+9,16,10,Bazar,Musiqi,Yaradıcı,Ailə üzvü,1.6,5,2026-11-14 12:00:00,2026-11-14
+10,14,8,Bazar,Musiqi,Yaradıcı,Özüm tək,2.2,5,2026-11-14 12:00:00,2026-11-14
+11,17,11,Şənbə,Musiqi,Yaradıcı,Ailə üzvü,1.8,5,2026-11-13 12:00:00,2026-11-13
+12,17,11,Cümə axşamı,Proqramlaşdırma,Rəqəmsal,Digər,0.9,3,2026-11-10 12:00:00,2026-11-10
+13,15,9,Cümə axşamı,Musiqi,Yaradıcı,Özüm tək,2.1,4,2026-11-12 12:00:00,2026-11-12
+14,16,10,Çərşənbə axşamı,Musiqi,Yaradıcı,Ailə üzvü,2.3,3,2026-11-15 12:00:00,2026-11-15
+15,17,11,Bazar,Kitab oxumaq,Sakit,Digər,1.3,5,2026-11-14 12:00:00,2026-11-14
+16,13,7,Çərşənbə,Proqramlaşdırma,Rəqəmsal,Digər,2.6,5,2026-11-13 12:00:00,2026-11-13
+17,11,5,Bazar,Musiqi,Yaradıcı,Digər,3.3,5,2026-11-16 12:00:00,2026-11-16
+18,17,11,Bazar ertəsi,Kitab oxumaq,Sakit,Qonşuluqdakı dostlar,3.5,5,2026-11-13 12:00:00,2026-11-13
+19,15,9,Cümə axşamı,Kitab oxumaq,Sakit,Qonşuluqdakı dostlar,3.3,4,2026-11-14 12:00:00,2026-11-14
+20,13,7,Cümə,Futbol,Aktiv,Digər,3.3,4,2026-11-14 12:00:00,2026-11-14
+21,14,8,Çərşənbə axşamı,Futbol,Aktiv,Ailə üzvü,2.4,3,2026-11-16 12:00:00,2026-11-16
+22,17,11,Cümə,Velosiped sürmək,Aktiv,Sinif yoldaşım,0.6,5,2026-11-16 12:00:00,2026-11-16
+23,11,5,Bazar ertəsi,Velosiped sürmək,Aktiv,Qonşuluqdakı dostlar,0.6,4,2026-11-16 12:00:00,2026-11-16
+24,12,6,Bazar,Video oyunlar,Rəqəmsal,Digər,1.1,4,2026-11-10 12:00:00,2026-11-10
+25,11,5,Çərşənbə,Şahmat,Sakit,Digər,3.8,5,2026-11-11 12:00:00,2026-11-11
+26,13,7,Şənbə,Video oyunlar,Rəqəmsal,Sinif yoldaşım,2.2,3,2026-11-13 12:00:00,2026-11-13
+27,11,5,Çərşənbə,Video oyunlar,Rəqəmsal,Qonşuluqdakı dostlar,3.3,4,2026-11-13 12:00:00,2026-11-13
+28,11,5,Cümə,Video oyunlar,Rəqəmsal,Ailə üzvü,3.9,4,2026-11-15 12:00:00,2026-11-15
+29,17,11,Bazar ertəsi,Futbol,Aktiv,Qonşuluqdakı dostlar,1.0,5,2026-11-11 12:00:00,2026-11-11
+30,12,6,Cümə,Rəsm çəkmək,Yaradıcı,Qonşuluqdakı dostlar,2.4,3,2026-11-15 12:00:00,2026-11-15
+31,16,10,Cümə,Rəsm çəkmək,Yaradıcı,Özüm tək,1.9,5,2026-11-11 12:00:00,2026-11-11
+32,17,11,Şənbə,Proqramlaşdırma,Rəqəmsal,Qonşuluqdakı dostlar,0.7,4,2026-11-15 12:00:00,2026-11-15
+33,12,6,Çərşənbə,Kitab oxumaq,Sakit,Özüm tək,3.5,4,2026-11-10 12:00:00,2026-11-10
+34,13,7,Cümə,Şahmat,Sakit,Sinif yoldaşım,1.0,5,2026-11-13 12:00:00,2026-11-13
+35,17,11,Bazar,Futbol,Aktiv,Ailə üzvü,3.9,5,2026-11-14 12:00:00,2026-11-14
+36,14,8,Bazar,Şahmat,Sakit,Digər,2.3,4,2026-11-16 12:00:00,2026-11-16
+37,12,6,Çərşənbə axşamı,Proqramlaşdırma,Rəqəmsal,Digər,2.9,4,2026-11-10 12:00:00,2026-11-10
+38,15,9,Bazar ertəsi,Kitab oxumaq,Sakit,Qonşuluqdakı dostlar,1.5,4,2026-11-13 12:00:00,2026-11-13
+39,11,5,Bazar,Proqramlaşdırma,Rəqəmsal,Qonşuluqdakı dostlar,3.6,3,2026-11-14 12:00:00,2026-11-14
+40,12,6,Çərşənbə,Kitab oxumaq,Sakit,Digər,3.2,4,2026-11-16 12:00:00,2026-11-16
+41,14,8,Şənbə,Kitab oxumaq,Sakit,Özüm tək,3.4,5,2026-11-12 12:00:00,2026-11-12
+42,13,7,Cümə,Rəsm çəkmək,Yaradıcı,Ailə üzvü,0.7,3,2026-11-16 12:00:00,2026-11-16
+43,11,5,Çərşənbə axşamı,Şahmat,Sakit,Digər,1.2,4,2026-11-11 12:00:00,2026-11-11
+44,15,9,Çərşənbə,Video oyunlar,Rəqəmsal,Sinif yoldaşım,0.9,3,2026-11-12 12:00:00,2026-11-12
+45,17,11,Cümə,Rəsm çəkmək,Yaradıcı,Digər,3.2,4,2026-11-11 12:00:00,2026-11-11
+46,11,5,Cümə axşamı,Musiqi,Yaradıcı,Ailə üzvü,3.4,4,2026-11-10 12:00:00,2026-11-10
+47,11,5,Cümə,Musiqi,Yaradıcı,Digər,1.3,3,2026-11-10 12:00:00,2026-11-10
+48,13,7,Cümə,Proqramlaşdırma,Rəqəmsal,Digər,3.7,4,2026-11-12 12:00:00,2026-11-12

@@ -1,116 +1,84 @@
-# Data Admiral – Boş vaxt sorğusu (Final layihəsi)
+# Data Admiral: addım-addım təlimat
 
-Axın: **İstifadəçi → Forma (HTML+CSS) → Flask → PostgreSQL (Neon) → Power BI → Dashboard**
+## 0. Müəllim nə istəyir? (sadə dillə)
+Məktəblilərin boş vaxtını öyrənən **sorğu saytı** qurursan. Zəncir belədir:
 
-## Qovluq quruluşu
+1. İnsan linkə girir və **formu** doldurur (HTML + CSS).
+2. **Flask** (Python) cavabı yoxlayır və **PostgreSQL** bazasına yazır.
+3. **Power BI** bazadakı cavablardan **dashboard** (qrafiklər səhifəsi) çəkir.
+
+Slaydda 3 həftə var:
+- **Həftə 1:** plan, baza sxemi, Flask öz kompüterində işləyir.
+- **Həftə 2:** sayt internetdə (Render), ən azı **30 real cavab** toplanır.
+- **Həftə 3:** Power BI dashboard və **5 dəqiqəlik təqdimat**.
+
+Bu qovluqdakı hər şey slaydlardakı hər "Qayda", "Tələb" və "Plus" bəndini əhatə edir.
+
+## 1. Proqramları quraşdır (bir dəfə)
+Python 3.11+ (python.org, quraşdırarkən **"Add Python to PATH"** işarələ), VS Code, Git, Power BI Desktop (Microsoft Store-dan pulsuz).
+
+## 2. Baza (Neon, pulsuz)
+1. neon.tech-də qeydiyyatdan keç, yeni **Project** yarat.
+2. **SQL Editor**-u aç, `schema.sql` faylının bütün məzmununu yapışdır və **Run** bas. 3 cədvəl və `responses_full` görünüşü yaranır.
+3. **Connection string**-i kopyala (`postgresql://...sslmode=require`). Bu parol kimi gizlidir, heç yerə paylaşma.
+
+## 3. Öz kompüterində işlət (Həftə 1)
+Qovluqda PowerShell aç:
 ```
-data-admiral/
-├── app.py               Flask tətbiqi (forma, yoxlama, INSERT, nəticə, CSV)
-├── requirements.txt     Lazım olan paketlər
-├── .env.example         Gizli məlumat nümunəsi (.env kimi kopyala)
-├── .gitignore           .env GitHub-a getməsin
-├── templates/           HTML (Jinja2) səhifələr
-├── static/style.css     Dizayn (telefona uyğun)
-└── sql/                 Baza faylları (1→4 sıra ilə)
-```
-
----
-## ADDIM 1 – Neon bazası (pulsuz PostgreSQL)
-1. https://neon.tech → Sign up (Google ilə) → **Create project** → ad: `data-admiral`.
-2. Dashboard-da **Connection string** düyməsini bas, `postgresql://...?sslmode=require` ünvanını kopyala. Bu sənin `DATABASE_URL`-indir. Heç kimə göstərmə.
-3. Neon-da **SQL Editor** aç. `sql/01_schema.sql` məzmununu yapışdır → **Run**.
-   (Sənin `final_layihe_schema.sql` faylın da eynidir, yalnız birini icra et.)
-4. `sql/02_view.sql`-i icra et (Power BI üçün hazır görünüş `v_responses`).
-5. Yoxlama: `SELECT * FROM activities;` 8 sətir göstərməlidir.
-
-## ADDIM 2 – Lokalda işlətmək (kompüterdə)
-Terminalda (VS Code → Terminal):
-```
-cd data-admiral
 python -m venv venv
-venv\Scripts\activate          (Windows)
+venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env
-```
-`.env` faylını aç, `DATABASE_URL`-i Neon ünvanı ilə, `ADMIN_KEY`-i özün uydurduğun uzun sözlə əvəz et. Sonra:
-```
+$env:DATABASE_URL="BURAYA_NEON_STRING"
+$env:ALLOW_REPEAT="1"
 python app.py
 ```
-Brauzerdə http://127.0.0.1:5000 aç, formanı doldur, göndər. Neon-da `SELECT * FROM v_responses;` ilə cavabı gör.
+Brauzerdə `http://127.0.0.1:5000` aç, formu doldur. Neon-da `SELECT * FROM responses_full;` yazıb cavabın düşdüyünü gör. `ALLOW_REPEAT=1` təkrar sınaq verməyə imkan verir, internetdə **qoyma**.
 
-## ADDIM 3 – GitHub-a göndərmək (Git)
-```
-git init
-git add .
-git commit -m "Data Admiral ilk versiya"
-git branch -M main
-git remote add origin https://github.com/ISTIFADECI_ADIN/data-admiral.git
-git push -u origin main
-```
-(Əvvəlcə github.com-da boş `data-admiral` repo yarat.) `.env` fayl getməməlidir, `.gitignore` bunu təmin edir. Yoxla: GitHub-da `.env` görünməsin.
-
-## ADDIM 4 – Render-də yerləşdirmək (pulsuz hosting)
-1. https://render.com → GitHub ilə daxil ol → **New → Web Service** → `data-admiral` repo-nu seç.
-2. Ayarlar:
-   - Runtime: **Python 3**
+## 4. İnternetə çıxar (Həftə 2)
+1. GitHub-da yeni repo aç, bu qovluğu yüklə (`git init`, `git add .`, `git commit -m "ilk"`, `git push`).
+2. render.com: **New → Web Service** → GitHub reponu seç.
    - Build Command: `pip install -r requirements.txt`
    - Start Command: `gunicorn app:app`
-   - Instance Type: **Free**
-3. **Environment** bölməsində 3 dəyişən əlavə et:
-   - `DATABASE_URL` = Neon ünvanı
-   - `ADMIN_KEY` = gizli söz
-   - `PYTHON_VERSION` = `3.12.3`
-4. **Deploy**. 2–3 dəqiqədən sonra `https://adin.onrender.com` ünvanın hazırdır. Bu linki sinif yoldaşlarına göndər.
+   - Environment: `DATABASE_URL` = Neon string (`ALLOW_REPEAT` əlavə etmə).
+   - Ad: `boshvaxt` (məşğuldursa başqa ad seç).
+3. Link hazır olanda telefonda yoxla, sonra sinif yoldaşlarına göndər. **30+ cavab** topla.
+4. Render pulsuz planda 15 dəqiqə istifadə olunmayanda yatır. İlk açılış 30-60 saniyə çəkir, təqdimatdan əvvəl linki bir dəfə aç.
 
-Qeyd: pulsuz Render 15 dəqiqə işlənməyəndə yatır, ilk açılış 30–60 san çəkir. Həll: https://uptimerobot.com-da pulsuz hesab aç, `https://adin.onrender.com/health` ünvanını 5 dəqiqədən bir yoxlat.
+## 5. Power BI dashboard (Həftə 3)
+**Qoşulma:** Get Data → PostgreSQL database → Server: Neon host (string-də `@` ilə `/` arası), Database: `neondb` (və ya öz adın) → Import → istifadəçi/parol (string-dən) → `responses_full` seç. Qoşulma işləmirsə ehtiyat yol: Neon-da `responses_full` sorğusunu işlət, nəticəni CSV yüklə, Power BI-da Get Data → Text/CSV.
 
-## ADDIM 5 – Cavab toplamaq (Həftə 2 hədəfi: ən azı 30)
-Linki WhatsApp qruplarında, sinifdə paylaş. Əvvəl 2–3 nəfərlə sına.
-Test üçün saxta məlumat yükləmək istəsən `sql/03_test_data.sql`. **Real toplamadan əvvəl mütləq təmizlə:** `TRUNCATE responses RESTART IDENTITY;`
+**Məşq:** real cavab azdırsa `python make_test_data.py` ilə `test_data.csv` yarat və onunla dashboardı qur. Təqdimatda yalnız real data göstər.
 
-Canlı nəticə: `https://adin.onrender.com/neticeler`
-
-## ADDIM 6 – Excel (CSV + PivotTable)
-Brauzerdə aç: `https://adin.onrender.com/export.csv?key=ADMIN_KEY_DEYERIN` → fayl yüklənir.
-Excel-də aç → Insert → PivotTable → Sətir: `activity`, Dəyər: say. Bunu Power BI nəticəsi ilə müqayisə et.
-
-## ADDIM 7 – Power BI (kompüterində, Windows)
-1. Power BI Desktop → **Get data → PostgreSQL database**.
-2. Server: Neon ünvanındakı host (`ep-...neon.tech`), Database: `neondb` (ünvanın sonundakı ad). **DirectQuery yox, Import** seç.
-3. İstifadəçi adı/parol Neon ünvanından. Əgər SSL xətası olsa: Neon ünvanında `sslmode=require` var, Power BI-da şifrələmə açıq qalmalıdır.
-4. `v_responses` görünüşünü seç → **Load**.
-
-### DAX ölçüləri (Modeling → New measure)
+**4 Card (DAX ölçüləri):** Modeling → New measure
 ```
-Cavab sayı      = COUNTROWS(v_responses)
-Orta saat       = AVERAGE(v_responses[hours_per_day])
-Orta məmnunluq  = AVERAGE(v_responses[satisfaction])
-Hobbi çeşidi    = DISTINCTCOUNT(v_responses[activity])
+Cavab sayı    = COUNTROWS(responses_full)
+Orta saat     = AVERAGE(responses_full[hours_per_day])
+Orta məmnunluq = AVERAGE(responses_full[satisfaction])
+Hobbi çeşidi  = DISTINCTCOUNT(responses_full[activity])
 ```
-### Vizuallar (4–6 ədəd)
-| Vizual | Sahə |
-|---|---|
-| Card ×4 | 4 ölçü yuxarıda |
-| Bar chart (Top 5) | Ox: `activity`, Dəyər: `Cavab sayı`. Filter pane → activity → Top N → 5 |
-| Slicer | `grade` (və ya yaş) |
-| Donut (Plus) | Legend: `companion`, Dəyər: `Cavab sayı` |
-| Line (Plus) | Ox: `created_date`, Dəyər: `Cavab sayı` |
+**Qrafiklər:**
+- Slicer: `grade` (sinif).
+- Bar: Y = `activity`, X = Cavab sayı. Filters-də `activity` → Top N → Top 5 → By value: Cavab sayı.
+- Donut: Legend = `companion`, Values = Cavab sayı.
+- Line: X = `created_date`, Y = Cavab sayı.
 
-Başlıq: "Məktəblilər boş vaxtlarını necə keçirir?" + Insert → Image ilə logo. Vizualları Format → Align ilə düzlə. PDF: File → Export → Export to PDF.
-Yeni cavablar üçün: Home → **Refresh**.
+**Düzən:** başlıq ("Məktəblilər boş vaxtını necə keçirir?"), 4 card yuxarıda, qrafiklər altda, hamısı düzülmüş (Format → Align). **PDF:** File → Export → Export to PDF.
 
-## ADDIM 8 – Təqdimat (5 dəqiqə)
-1. Problem: "Məktəblilər boş vaxtını necə keçirir?" (30 san)
-2. Canlı demo: formanı telefonda doldur (1 dəq)
-3. Bazanı göstər: `v_responses`, bir JOIN sorğusu (`sql/04_useful_queries.sql`) (1 dəq)
-4. Dashboard: slicer-i dəyiş, rəqəmlər dəyişir (1,5 dəq)
-5. Nəticə: 2–3 kəşf (məs. ən çox hansı hobbi, kiminlə, hansı sinifdə daha çox saat) (1 dəq)
+## 6. Təqdimat (5 dəqiqə) üçün plan
+1. 30 san: problem ("Məktəblilər boş vaxtını necə keçirir?").
+2. 1 dəq: canlı saytı telefonda göstər, formanı doldur.
+3. 1 dəq: Neon-da cavabın cədvəldə göründüyünü göstər.
+4. 1.5 dəq: dashboard, 2-3 tapıntı (məsələn: ən populyar hobbi, orta məmnunluq).
+5. 1 dəq: nə öyrəndin (slayd 5-dəki cədvəl) və çətinliklər.
 
-## Tələblərin yoxlama siyahısı
-- [x] Anonim cavab, ad/telefon yoxdur
-- [x] Flask şablonları (Jinja2), telefona uyğun (responsive)
-- [x] psycopg2-binary, INSERT-də `%s`
-- [x] 3 cədvəl, PK, FK, CHECK, `created_at`
-- [x] Card, Bar, Slicer, Line, Donut
-- [x] Plus: təkrar cavab qorunması (cookie), ünvan env-də, PDF ixracı
-- [x] Əlavə: server yoxlaması, bot tələsi, /neticeler, /export.csv, /health, VIEW, test data
+## 7. Terminlər
+- **Flask:** Python ilə sayt yazmaq üçün kitabxana. **Jinja2:** HTML-ə Python dəyəri yerləşdirən şablon dili.
+- **PRIMARY KEY (PK):** hər sətrin unikal nömrəsi. **FOREIGN KEY (FK):** başqa cədvələ istinad. **CHECK:** bazada yoxlama qaydası.
+- **`%s` ilə INSERT:** istifadəçi mətnini birbaşa SQL-ə yapışdırmırıq, bununla SQL injection hücumundan qorunuruq.
+- **Mühit dəyişəni (`DATABASE_URL`):** parolu kodda yazmamaq üçün.
+
+## 8. Tez-tez xətalar
+- `DATABASE_URL` boşdur / `connection failed`: PowerShell-i bağlayıb açmısan, 3-cü addımdakı `$env:` əmrlərini təkrarla.
+- `python` tapılmadı: Python-u PATH ilə yenidən quraş.
+- Render-da "Application failed": Start Command `gunicorn app:app` olmalıdır, `requirements.txt` repoda olmalıdır.
+- Formada Çərşənbə günü xəta: `schema.sql` dəyişikliksiz işlədilməlidir, gün adları `app.py` ilə eyni olmalıdır.
