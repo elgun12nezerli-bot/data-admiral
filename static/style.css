@@ -36,7 +36,7 @@ body {
   background-attachment: fixed;
 }
 
-/* Ultra Lüks Şüşə Konteyner */
+
 .wrap, .container, .card {
   width: 100%;
   max-width: 860px;
@@ -54,7 +54,7 @@ body {
   overflow: hidden;
 }
 
-/* Yuxarıdakı hərəkətli neon göy qurşağı tacı */
+
 .wrap::before, .container::before, .card::before {
   content: "";
   position: absolute;
@@ -65,7 +65,7 @@ body {
   background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b, #8b5cf6, #ec4899);
 }
 
-/* Data Admiral Loqo Dizaynı */
+
 .brand-header {
   display: flex;
   align-items: center;
@@ -119,7 +119,7 @@ p {
   line-height: 1.65;
 }
 
-/* Sual / Məlumat blokları */
+
 fieldset, .field, .box, .question {
   border: 2px solid #e0f2fe;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -161,7 +161,6 @@ textarea:focus {
   box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.16);
 }
 
-/* RADIO SEÇİMLƏRİ (1 ZƏİF - 5 ƏLA) */
 .opts, .options, .radio-group {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -199,7 +198,7 @@ textarea:focus {
   cursor: pointer;
 }
 
-/* Rəngarəng 5 seçim kartı */
+
 .rc-1 { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
 .rc-2 { background: #fef3c7; color: #b45309; border-color: #fde68a; }
 .rc-3 { background: #cffafe; color: #0e7490; border-color: #a5f3fc; }
@@ -211,7 +210,6 @@ textarea:focus {
   box-shadow: 0 12px 25px rgba(124, 58, 237, 0.16);
 }
 
-/* STATİSTİKA KARTLARI (KPI Grid) */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -256,7 +254,7 @@ textarea:focus {
   opacity: 0.9;
 }
 
-/* Göndər Düyməsi */
+
 button, .btn {
   width: 100%;
   margin-top: 36px;
@@ -293,7 +291,7 @@ a:hover {
   color: var(--pink);
 }
 
-/* Nəticələr Cədvəli */
+
 table {
   width: 100%;
   border-collapse: separate;
@@ -327,7 +325,7 @@ tr:hover td {
   background: #f8fafc;
 }
 
-/* Hobbi siyahısı və irəliləmə çubuğu (Progress bar) */
+
 .hobby-container {
   margin-top: 15px;
 }
@@ -366,7 +364,7 @@ tr:hover td {
   box-shadow: 0 2px 10px rgba(124, 58, 237, 0.3);
 }
 
-/* Radio düymələrini səliqəli 5 sütunlu grid şəklində yan-yana düzürük */
+
 .opts, .options, .radio-group {
   display: grid !important;
   grid-template-columns: repeat(5, 1fr) !important;
@@ -380,7 +378,7 @@ tr:hover td {
   }
 }
 
-/* Radio seçimlərini hərəsi ayrı canlı və qəşəng rəngdə olan kvadrat kartlara çeviririk */
+
 label:has(input[type="radio"]), 
 .radio-card {
   display: flex !important;
@@ -400,7 +398,6 @@ label:has(input[type="radio"]),
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04) !important;
 }
 
-/* 5 seçimin hərəsinə ayrı füsunkar canlı lüks ton */
 label:has(input[type="radio"]):nth-of-type(1), .rc-1 {
   background: #ffe4e6 !important;
   color: #be123c !important;
@@ -438,4 +435,4 @@ input[type="radio"] {
   accent-color: #7c3aed !important;
   cursor: pointer !important;
   margin: 0 !important;
-}
+} 

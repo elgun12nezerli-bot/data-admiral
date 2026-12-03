@@ -46,7 +46,7 @@ def index():
                     cur.execute("INSERT INTO activities (name, category) VALUES (%s, %s) RETURNING id", (hobby_name, "Hobbi"))
                     activity_id = cur.fetchone()[0]
 
-                # 2. Kompaniyon ID-sini tapırıq və ya əlavə edirik (Xətanı yaradan əsas hissə budur)
+                
                 cur.execute("SELECT id FROM companions WHERE name = %s", (companion_name,))
                 comp_row = cur.fetchone()
                 if comp_row:
@@ -57,14 +57,13 @@ def index():
 
                 free_day_val = "Bazar"
 
-                # 3. Məlumatı bütün sahələrlə birlikdə bazaya yazırıq
+             
                 cur.execute("""
                     INSERT INTO responses (grade, age, hours_per_day, satisfaction, activity_id, companion_id, free_day)
                     VALUES (%s, %s, %s, %s, %s, %s, %s)
                 """, (int(grade), int(age), float(hours), int(satisfaction), activity_id, companion_id, free_day_val))
                 conn.commit()
 
-            # Uğurla yazıldıqdan sonra birbaşa Nəticələr səhifəsinə keçirik
             return redirect(url_for("results"))
 
         except Exception as e:
@@ -88,7 +87,6 @@ def results():
                 where_clause = "WHERE r.grade = %s"
                 params.append(int(selected_sinif))
 
-            # Ümumi KPI göstəriciləri
             cur.execute(f"""
                 SELECT 
                     COUNT(*),
@@ -109,7 +107,6 @@ def results():
                 "avg_sat": float(kpi_row[4]) if kpi_row else 0.0
             }
 
-            # Top 5 Hobbi statistikası
             cur.execute(f"""
                 SELECT 
                     a.name, 
